@@ -1,0 +1,37 @@
+# Terraform local artifacts & state
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+crash.log
+override.tf
+override.tf.json
+
+# Secrets, private keys & webhook credentials
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+.env*
+*webhook*
+oci_api_key*
+
+# Generated Ansible inventory & retry files
+ansible/inventory.ini
+*.retry
+
+# Backup archives
+*.tar.gz
+*.tgz
+*.zip
+
+# Python cache & environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.tmp
+
+# Note: docs/PROJECT_SPEC.md and .agents/spec.sha256 are intentionally version-controlled.
