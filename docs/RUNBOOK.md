@@ -36,8 +36,10 @@ Before running `terraform init` with `terraform/backend.tf`:
 3. Initialize Terraform:
    ```bash
    cd terraform
-   terraform init
-   terraform plan
+   export OCI_NS=$(oci os ns get --query data --raw-output)
+   terraform init -reconfigure \
+     -backend-config="endpoints={s3=\"https://${OCI_NS}.compat.objectstorage.ap-singapore-1.oraclecloud.com\"}"
+   terraform plan -no-color | python3 ../scripts/compact_output.py --mode terraform
    ```
 
 ## 4. Ansible Execution via Bastion `ProxyJump`

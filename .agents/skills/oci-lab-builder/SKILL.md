@@ -25,7 +25,7 @@ Follow these rules whenever creating or revising files for Phases 1–4.
 
 ## Terraform Conventions (`terraform/`)
 - `provider.tf`: pin provider version and default region `ap-singapore-1`.
-- `backend.tf`: configure OCI Object Storage S3-compatible remote state (`skip_region_validation = true`, `skip_credentials_validation = true`, `skip_metadata_api_check = true`, `force_path_style = true`). Do not embed secret keys.
+- `backend.tf`: configure OCI Object Storage S3-compatible remote state for Terraform 1.6+ (`skip_region_validation = true`, `skip_credentials_validation = true`, `skip_metadata_api_check = true`, `skip_requesting_account_id = true`, `skip_s3_checksum = true`, `use_path_style = true`), passing `endpoints.s3` via `-backend-config` at `terraform init`. Do not embed secret keys.
 - `iam.tf`: dedicated compartment, Dynamic Group matching the Ampere A1 VM, and least-privilege Object Storage policy (`OBJECT_CREATE`, `OBJECT_OVERWRITE`, `OBJECT_INSPECT` on the single backup bucket only).
 - `storage.tf`: versioned `tfstate` bucket + backup bucket with a **30-day auto-delete lifecycle policy**.
 - `network.tf`: VCN `10.0.0.0/16`, public subnet `10.0.1.0/24` (IGW), private subnet `10.0.2.0/24` (NAT GW + Service GW), strict NSGs (`nsg-lb`, `nsg-bastion`, `nsg-app`). Never expose TCP `22` or `3000` to `0.0.0.0/0`.
