@@ -73,7 +73,7 @@ SELF_EXEMPT_FILES = {
 }
 
 SCAN_DIRS = ("terraform", "ansible", "observability", "scripts")
-ALLOWED_REGION = "ap-kulai-2"
+ALLOWED_REGION = "ap-singapore-1"
 
 # Secret & key leak patterns (constructed safely so source files don't self-trigger)
 _PRIVKEY_RE = re.compile(r"-----BEGIN\s+[A-Z0-9 ]*PRIVATE KEY-----")

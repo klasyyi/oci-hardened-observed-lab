@@ -30,3 +30,9 @@
 1. Confirm remote state bucket (`oci-lab-tfstate`) exists and export S3 Customer Secret Key env vars (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`) inside OCI Cloud Shell.
 2. Supply `TF_VAR_tenancy_ocid` (and `TF_VAR_operator_ssh_cidr` / `TF_VAR_ssh_public_key` when ready).
 3. Run `cd terraform && terraform init && terraform plan` in OCI Cloud Shell (0 local laptop installs).
+
+## Addendum — Home Region Switch (2026-12-28)
+- Migrated region lock from `ap-kulai-2` (`JBP`) to `ap-singapore-1` (`SIN`) after confirming the tenancy's Always Free Home Region in the OCI Console (avoiding paid Pay-As-You-Go multi-region subscription).
+- Updated Terraform files (`variables.tf`, `backend.tf`, `provider.tf`, `iam.tf`, `network.tf`), validator/orchestrator (`validate_infra.py`, `build_and_review.py`), rules/skills, and docs (`ARCHITECTURE.md`, `RUNBOOK.md`, `README.md`).
+- User action required to finish syncing the read-only fence: update lines 14 and 66 of `docs/PROJECT_SPEC.md` and run `py scripts/validate_infra.py --update-hash`.
+

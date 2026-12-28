@@ -3,7 +3,7 @@
 Step-by-step operational procedures for executing inside **OCI Cloud Shell** (with GitHub Codespaces fallback).
 
 ## 1. OCI Cloud Shell Initial Setup
-1. Log in to the OCI Console in region **Malaysia West 2 – Kulai (`ap-kulai-2`)**.
+1. Log in to the OCI Console in region **Singapore (`ap-singapore-1`)**.
 2. Open **Cloud Shell** from the top console bar (Oracle Linux 8, 5 GB persistent `$HOME`, zero local laptop installs).
 3. Verify pre-installed tools:
    ```bash
@@ -27,7 +27,7 @@ If OCI returns `Out of host capacity` when provisioning the Ampere A1 VM:
 
 ## 3. Bootstrap Remote `tfstate` Bucket (One-Time)
 Before running `terraform init` with `terraform/backend.tf`:
-1. Create a versioned Object Storage bucket (e.g., `oci-lab-tfstate`) in your lab compartment inside `ap-kulai-2`.
+1. Create a versioned Object Storage bucket (e.g., `oci-lab-tfstate`) in your lab compartment inside `ap-singapore-1`.
 2. Generate an OCI Customer Secret Key (stored strictly in Cloud Shell env vars — **never committed to Git**):
    ```bash
    export AWS_ACCESS_KEY_ID="<customer_secret_access_key>"
@@ -112,6 +112,6 @@ Choose either approach:
   ```
 
 ## 9. `Out of Host Capacity` Quick Notes
-- Confirm region is `ap-kulai-2` and shape is `VM.Standard.A1.Flex` (`ocpus <= 2`, `memory_in_gbs <= 12`).
+- Confirm region is `ap-singapore-1` and shape is `VM.Standard.A1.Flex` (`ocpus <= 2`, `memory_in_gbs <= 12`).
 - Try alternating boot volume/fault domain (leave `fault_domain` unspecified so OCI picks any available FD).
 - Avoid destroying an already-running A1 instance.

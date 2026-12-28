@@ -1,6 +1,6 @@
 # Networking — VCN, Subnets, Gateways, Route Tables & Role-Scoped NSGs
 #
-# Region: ap-kulai-2 (region key: JBP)
+# Region: ap-singapore-1 (region key: SIN)
 # Security posture:
 #   - Dedicated empty Security Lists override OCI's permissive default Security List
 #     (which opens TCP 22 to 0.0.0.0/0), so all traffic is governed strictly by NSGs.
@@ -500,7 +500,7 @@ resource "oci_core_network_security_group_security_rule" "app_egress_oci_service
   destination               = data.oci_core_services.all_services.services[0].cidr_block
   destination_type          = "SERVICE_CIDR_BLOCK"
   stateless                 = false
-  description               = "Private Object Storage backups over Service Gateway (JBP / OCI Services)"
+  description               = "Private Object Storage backups over Service Gateway (SIN / OCI Services)"
 
   tcp_options {
     destination_port_range {

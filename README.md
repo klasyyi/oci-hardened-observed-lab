@@ -3,7 +3,7 @@
 Reproducible, production-style multi-tier Linux infrastructure on **Oracle Cloud Infrastructure (OCI) Always Free**, built with **0 GB local laptop installs** via **OCI Cloud Shell** (GitHub Codespaces fallback) and governed by a fenced, multi-gate agentic development workflow.
 
 ## Key Constraints
-- **Home Region:** Malaysia West 2 – Kulai (`ap-kulai-2`)
+- **Home Region:** Singapore (`ap-singapore-1`)
 - **Budget:** `$0` Always Free (Ampere A1 max `2 OCPUs / 12 GB RAM`, AMD Micro `1/8 OCPU / 1 GB RAM` + swap, `<= 200 GB` storage, `1 × 10 Mbps` Flexible LB, `<= 20 GB` Object Storage w/ 30-day lifecycle)
 - **Local Footprint:** `0 GB` (Terraform, Ansible, OCI CLI run in OCI Cloud Shell)
 - **Security Posture:** Keyless IAM (Dynamic Group + Instance Principal), NSG segmentation, Cloud Shell Private Network, SSH `ProxyJump`, additive host firewall, private Grafana (SSH tunnel), TLS Flexible LB
@@ -12,7 +12,7 @@ Reproducible, production-style multi-tier Linux infrastructure on **Oracle Cloud
 
 | Layer | Tools / Technologies |
 | :--- | :--- |
-| **Cloud Provider** | OCI Always Free (`ap-kulai-2`), VCN, NSGs, Flexible LB, IAM (Dynamic Group & Instance Principal), Object Storage |
+| **Cloud Provider** | OCI Always Free (`ap-singapore-1`), VCN, NSGs, Flexible LB, IAM (Dynamic Group & Instance Principal), Object Storage |
 | **Workspace / CLI** | OCI Cloud Shell (Oracle Linux 8, OCI CLI, Git), GitHub Codespaces (fallback) |
 | **Compute & OS** | Linux on ARM64 Ampere A1 (`A1.Flex`) & AMD Micro (`E2.1.Micro` + swapfile) |
 | **IaC** | Terraform (OCI Provider + S3-compatible Object Storage remote `tfstate`) |
@@ -27,7 +27,7 @@ This workspace replicates the strict multi-gate workflow designed for high-relia
 
 1. **Read-Only Source of Truth (`docs/PROJECT_SPEC.md`):** Locked by `.agents/hooks.json` (`scripts/guard_oci_workspace.py`) and SHA-256 verified against `.agents/spec.sha256`.
 2. **PreToolUse Guard Hook (`.agents/hooks.json`):** Blocks agent writes to `docs/PROJECT_SPEC.md`, `.agents/spec.sha256`, secret/key files (`*.pem`, `*.key`, `id_ed25519*`, `.env*`, `terraform.tfvars`), integrity-override flags (`--update-hash`, `--skip-hash`, etc.), blind `terraform destroy` (without `-target`), and destructive firewall flushes (`iptables -F`, `nft flush ruleset`).
-3. **Gate 1 — Deterministic Validator (`scripts/validate_infra.py`):** Checks spec hash integrity, required files per phase, Always Free & `ap-kulai-2` limits, secret leaks, NSG exposure, deprecated Promtail/Wazuh usage, firewall safety, and Instance Principal backup flags.
+3. **Gate 1 — Deterministic Validator (`scripts/validate_infra.py`):** Checks spec hash integrity, required files per phase, Always Free & `ap-singapore-1` limits, secret leaks, NSG exposure, deprecated Promtail/Wazuh usage, firewall safety, and Instance Principal backup flags.
 4. **Gate 2 — Fresh Reviewer (`scripts/build_and_review.py`):** Runs an isolated Reviewer agent (zero builder history) against `docs/PROJECT_SPEC.md`, `AGENTS.md`, and `docs/ARCHITECTURE.md` with up to 2 automatic revision rounds. Emits `docs/reviews/phase_<N>_review.md` on pass or `docs/reviews/FAILED_REVIEW.md` on failure.
 5. **Gate 3 — Human Skim & Cloud Shell Apply:** Review the Gate 2 note, run `terraform plan` / `ansible-playbook --check` in OCI Cloud Shell, and apply.
 

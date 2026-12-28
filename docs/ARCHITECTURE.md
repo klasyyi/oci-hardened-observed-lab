@@ -1,6 +1,6 @@
 # Architecture Reference — Hardened & Observed OCI Cloud Lab
 
-This document captures the technical blueprint, network segmentation, security matrix, observability alert rules, IAM backup design, and Architecture Decision Records (ADRs) for the `ap-kulai-2` Always Free deployment.
+This document captures the technical blueprint, network segmentation, security matrix, observability alert rules, IAM backup design, and Architecture Decision Records (ADRs) for the `ap-singapore-1` Always Free deployment.
 
 ## 1. High-Level Topology
 
@@ -10,7 +10,7 @@ flowchart LR
   CloudShell["OCI Cloud Shell (TF / Ansible / CLI)"]
   Webhooks["Discord / Telegram (Webhooks)"]
 
-  subgraph OCI["OCI Region: ap-kulai-2 (Dedicated Compartment & VCN 10.0.0.0/16)"]
+  subgraph OCI["OCI Region: ap-singapore-1 (Dedicated Compartment & VCN 10.0.0.0/16)"]
     IGW["Internet Gateway"]
     NAT["NAT Gateway"]
     SGW["Service Gateway"]
@@ -46,7 +46,7 @@ flowchart LR
 
 | Component | CIDR / Target | Route Table | Notes |
 | :--- | :--- | :--- | :--- |
-| **VCN** | `10.0.0.0/16` | — | Dedicated lab VCN in `ap-kulai-2` |
+| **VCN** | `10.0.0.0/16` | — | Dedicated lab VCN in `ap-singapore-1` |
 | **Public Subnet** | `10.0.1.0/24` | `rt-public` → `0.0.0.0/0` via **Internet GW** | Hosts Flexible Load Balancer and Bastion VM |
 | **Private Subnet** | `10.0.2.0/24` | `rt-private` → `0.0.0.0/0` via **NAT GW**; OCI Services CIDR via **Service GW** | Hosts Ampere A1 VM (no public IP assigned) |
 | **Cloud Shell Private Network** | Dedicated ephemeral private IP in VCN / allowed subnet | Uses VCN local routing | Avoids opening Bastion TCP `22` to `0.0.0.0/0` |
@@ -69,7 +69,7 @@ flowchart LR
 | **`nsg-app`** | Ingress | TCP `3100` | `nsg-bastion` | Loki ingestion strictly from Bastion Alloy agent |
 | **`nsg-app`** | Egress | TCP `9100` | `nsg-bastion` | Prometheus scrape of Bastion `node_exporter` |
 | **`nsg-app`** | Egress | TCP `443` | `0.0.0.0/0` (via NAT GW) | Container image pulls, OS updates, Discord/Telegram webhooks |
-| **`nsg-app`** | Egress | TCP `443` | All `JBP` / OCI Services (via Service GW) | Private Object Storage backup uploads |
+| **`nsg-app`** | Egress | TCP `443` | All `SIN` / OCI Services (via Service GW) | Private Object Storage backup uploads |
 
 ## 4. Host & Container Port Map
 

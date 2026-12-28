@@ -3,7 +3,7 @@ name: oci-lab-builder
 description: >-
   Build, harden, and validate phase artifacts (Terraform, Ansible, ARM64 Docker
   Compose observability, and keyless Object Storage backup scripts) for the
-  Hardened & Observed OCI Cloud Lab in ap-kulai-2 strictly within Always Free
+  Hardened & Observed OCI Cloud Lab in ap-singapore-1 strictly within Always Free
   limits. Use whenever scaffolding, revising, or reviewing any lab phase.
 ---
 
@@ -14,7 +14,7 @@ Follow these rules whenever creating or revising files for Phases 1–4.
 ## Hard Fence Rules
 1. Read `docs/PROJECT_SPEC.md` and `docs/ARCHITECTURE.md` in one parallel turn (`AGENTS.md` is already auto-injected).
 2. NEVER modify `docs/PROJECT_SPEC.md` or `.agents/spec.sha256`, and NEVER pass `--update-hash`, `--skip-hash`, `--hash-file`, or `--spec-file`.
-3. Stay strictly inside **Always Free quotas** in **`ap-kulai-2`**:
+3. Stay strictly inside **Always Free quotas** in **`ap-singapore-1`**:
    - Ampere A1 (`VM.Standard.A1.Flex`): max `2 OCPUs / 12 GB RAM`.
    - Bastion (`VM.Standard.E2.1.Micro`): `1/8 OCPU / 1 GB RAM` + 1–2 GB swapfile.
    - Combined boot/block volumes: `<= 200 GB`.
@@ -24,7 +24,7 @@ Follow these rules whenever creating or revising files for Phases 1–4.
 5. See [good_iac_examples.md](./examples/good_iac_examples.md) for concrete BAD vs GOOD patterns.
 
 ## Terraform Conventions (`terraform/`)
-- `provider.tf`: pin provider version and default region `ap-kulai-2`.
+- `provider.tf`: pin provider version and default region `ap-singapore-1`.
 - `backend.tf`: configure OCI Object Storage S3-compatible remote state (`skip_region_validation = true`, `skip_credentials_validation = true`, `skip_metadata_api_check = true`, `force_path_style = true`). Do not embed secret keys.
 - `iam.tf`: dedicated compartment, Dynamic Group matching the Ampere A1 VM, and least-privilege Object Storage policy (`OBJECT_CREATE`, `OBJECT_OVERWRITE`, `OBJECT_INSPECT` on the single backup bucket only).
 - `storage.tf`: versioned `tfstate` bucket + backup bucket with a **30-day auto-delete lifecycle policy**.

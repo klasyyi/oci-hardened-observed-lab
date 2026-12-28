@@ -3,13 +3,13 @@
 # in OCI Cloud Shell. Never commit terraform.tfvars or private keys to Git.
 
 variable "region" {
-  description = "OCI region identifier — strictly locked to Malaysia West 2 – Kulai (ap-kulai-2)."
+  description = "OCI region identifier — strictly locked to Singapore (ap-singapore-1)."
   type        = string
-  default     = "ap-kulai-2"
+  default     = "ap-singapore-1"
 
   validation {
-    condition     = var.region == "ap-kulai-2"
-    error_message = "Region must remain strictly locked to 'ap-kulai-2' per project fence rules."
+    condition     = var.region == "ap-singapore-1"
+    error_message = "Region must remain strictly locked to 'ap-singapore-1' per project fence rules."
   }
 }
 

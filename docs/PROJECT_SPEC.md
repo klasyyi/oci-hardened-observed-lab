@@ -11,7 +11,7 @@ Build a reproducible, production-style multi-tier Linux infrastructure on **Orac
 ## 1. Workspace Constraints & Cloud Limits
 - **Zero Local Disk:** Execute all CLI commands, Terraform runs, and Ansible playbooks inside **OCI Cloud Shell** (Oracle Linux 8, 5 GB persistent storage, pre-installed `git`, `python`, `terraform`, `ansible`, `podman`/`docker`, and pre-authenticated OCI CLI). Attach **Cloud Shell Private Network** to reach the VCN bastion privately instead of chasing ephemeral Cloud Shell public IPs.
 - **Fallback Workspace:** If Ampere A1 shows `Out of Host Capacity` during provisioning, continue scripting/linting in **GitHub Codespaces** (GitHub Free: 60 hrs/month, 2-core, 15 GB-month storage, $0 spend limit).
-- **Home Region:** Malaysia West 2 – Kulai (`ap-kulai-2`).
+- **Home Region:** Malaysia West 2 – Singapore (`ap-singapore-1`).
 - **Always Free Compute Budget:**
   - **App / Observability VM:** ARM64 Ampere A1 (`VM.Standard.A1.Flex`), max **2 OCPUs / 12 GB RAM** (`1,500 OCPU hrs` & `9,000 GB hrs/month`).
   - **Bastion / Jump Host:** AMD Micro (`VM.Standard.E2.1.Micro`, `1/8 OCPU`, `1 GB RAM`) configured with a **1–2 GB swapfile** to prevent OOM during unattended upgrades.
@@ -63,7 +63,7 @@ oci-hardened-observed-lab/
 │   ├── build_and_review.py          # Multi-gate run_workflow phase orchestrator
 │   └── backup-to-objectstorage.sh   # Keyless Instance Principal backup uploader
 ├── terraform/
-│   ├── provider.tf                  # OCI provider & region (ap-kulai-2)
+│   ├── provider.tf                  # OCI provider & region (ap-singapore-1)
 │   ├── backend.tf                   # S3-compatible OCI Object Storage remote state
 │   ├── iam.tf                       # Compartment, Dynamic Group, least-privilege policy
 │   ├── storage.tf                   # Backup & state buckets + 30-day lifecycle policy

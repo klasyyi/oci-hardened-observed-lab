@@ -2,7 +2,7 @@
 
 Use these BAD vs GOOD examples to avoid recurring Always Free, security, firewall, and capacity mistakes.
 
-## Example 1 — Always Free Quotas & Region Lock (`ap-kulai-2`)
+## Example 1 — Always Free Quotas & Region Lock (`ap-singapore-1`)
 - **BAD (exceeds quota / wrong region):**
   ```hcl
   provider "oci" {
@@ -16,10 +16,10 @@ Use these BAD vs GOOD examples to avoid recurring Always Free, security, firewal
     }
   }
   ```
-- **GOOD (stays strictly inside Always Free in `ap-kulai-2`):**
+- **GOOD (stays strictly inside Always Free in `ap-singapore-1`):**
   ```hcl
   provider "oci" {
-    region = "ap-kulai-2"
+    region = "ap-singapore-1"
   }
   resource "oci_core_instance" "app" {
     shape = "VM.Standard.A1.Flex"

@@ -1,5 +1,5 @@
 # Terraform & OCI Provider Configuration — Hardened & Observed OCI Cloud Lab
-# Region is locked to Malaysia West 2 – Kulai (ap-kulai-2), the tenancy home region.
+# Region is locked to Singapore (ap-singapore-1), the tenancy home region.
 # Authentication relies on OCI Cloud Shell delegation token, Instance Principal,
 # or environment/CLI configuration (zero hardcoded API keys or private key paths).
 

@@ -3,7 +3,7 @@
 This workspace implements a fenced, fact-checked, multi-gate agentic development workflow for building the **Hardened & Observed OCI Cloud Lab** on Oracle Cloud Infrastructure (OCI) Always Free tier.
 
 ## Core Goal
-Produce a reproducible, hardened, observed, **$0 Always Free** multi-tier Linux infrastructure on Oracle Cloud (`ap-kulai-2`), executed from **OCI Cloud Shell** (0 GB local disk; GitHub Codespaces fallback). The finished repository demonstrates Infrastructure as Code (Terraform), Linux hardening & configuration management (Ansible), network segmentation (VCN + NSGs), observability & alerting (Prometheus, `cAdvisor`, `node_exporter`, Grafana Alloy, Loki, Grafana), and keyless automated backups (OCI Instance Principal + Object Storage).
+Produce a reproducible, hardened, observed, **$0 Always Free** multi-tier Linux infrastructure on Oracle Cloud (`ap-singapore-1`), executed from **OCI Cloud Shell** (0 GB local disk; GitHub Codespaces fallback). The finished repository demonstrates Infrastructure as Code (Terraform), Linux hardening & configuration management (Ansible), network segmentation (VCN + NSGs), observability & alerting (Prometheus, `cAdvisor`, `node_exporter`, Grafana Alloy, Loki, Grafana), and keyless automated backups (OCI Instance Principal + Object Storage).
 
 ## Explicit Non-Goals (Do Not Build)
 - No paid OCI resources or configurations exceeding Always Free quotas (no Ampere A1 > 2 OCPUs / 12 GB RAM, no > 200 GB combined boot/block storage, no > 10 Mbps Flexible LB, no > 20 GB Object Storage, no Wazuh 5.0).
@@ -17,8 +17,8 @@ Produce a reproducible, hardened, observed, **$0 Always Free** multi-tier Linux 
    - Only the human user may edit `docs/PROJECT_SPEC.md`.
    - Protected by both `.agents/hooks.json` (`PreToolUse` deny hook running `scripts/guard_oci_workspace.py`) and SHA-256 verification (`.agents/spec.sha256`) inside `scripts/validate_infra.py`.
    - Never run `--update-hash`, `--skip-hash`, `--hash-file`, or `--spec-file` unless the user executes them manually.
-2. **Always Free & Region Lock (`ap-kulai-2`).**
-   - Home region is strictly Malaysia West 2 – Kulai (`ap-kulai-2`).
+2. **Always Free & Region Lock (`ap-singapore-1`).**
+   - Home region is strictly Singapore (`ap-singapore-1`).
    - Ampere A1 (`VM.Standard.A1.Flex`): max **2 OCPUs / 12 GB RAM** (`1,500 OCPU hrs` & `9,000 GB hrs/month`).
    - Bastion (`VM.Standard.E2.1.Micro`): `1/8 OCPU / 1 GB RAM` with a **1–2 GB swapfile**.
    - Combined boot/block volumes: `<= 200 GB`; Flexible Load Balancer: `10 Mbps` (1 max); Object Storage: `<= 20 GB` combined with a **30-day lifecycle policy**.
@@ -34,7 +34,7 @@ Produce a reproducible, hardened, observed, **$0 Always Free** multi-tier Linux 
    - Bind Grafana to `127.0.0.1:3000` (accessed via SSH tunnel through Bastion) unless fronted by TLS termination on the Flexible LB.
 
 ## Layered Review Pipeline
-- **Gate 1 (Deterministic):** `scripts/validate_infra.py` checks `docs/PROJECT_SPEC.md` SHA-256 integrity, required core and phase files, Always Free quota & `ap-kulai-2` region locks, NSG exposure (`22` / `3000` to `0.0.0.0/0`), secret/key leaks, destructive firewall flushes, deprecated Promtail/Wazuh images, `:latest` tags, and backup Instance Principal usage.
+- **Gate 1 (Deterministic):** `scripts/validate_infra.py` checks `docs/PROJECT_SPEC.md` SHA-256 integrity, required core and phase files, Always Free quota & `ap-singapore-1` region locks, NSG exposure (`22` / `3000` to `0.0.0.0/0`), secret/key leaks, destructive firewall flushes, deprecated Promtail/Wazuh images, `:latest` tags, and backup Instance Principal usage.
 - **Gate 2 (Fresh Reviewer):** Isolated agent with **zero builder history**, orchestrated by `scripts/build_and_review.py`, reviewing generated phase artifacts against `docs/PROJECT_SPEC.md`, `AGENTS.md`, and `docs/ARCHITECTURE.md`. Max **2 automatic revision rounds**; writes `docs/reviews/phase_<N>_review.md` on pass or `docs/reviews/FAILED_REVIEW.md` on failure.
 - **Gate 3 (Human Final Skim & Cloud Shell Apply):** Human reviews the review note, runs `terraform plan` / `ansible-playbook --check` inside OCI Cloud Shell, and performs live cloud applies.
 

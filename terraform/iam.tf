@@ -11,7 +11,7 @@
 resource "oci_identity_compartment" "lab" {
   compartment_id = coalesce(var.parent_compartment_ocid, var.tenancy_ocid)
   name           = var.compartment_name
-  description    = "Dedicated compartment for Hardened & Observed OCI Cloud Lab (Always Free, ap-kulai-2)."
+  description    = "Dedicated compartment for Hardened & Observed OCI Cloud Lab (Always Free, ap-singapore-1)."
   enable_delete  = false
 
   freeform_tags = local.common_freeform_tags
